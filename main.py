@@ -11,17 +11,29 @@ def convert_rgb(r, g, b, a=255):
 if __name__ == "__main__":
     path = sys.argv[1]
 
-    bmp = pybmp.open(path)
+    print("Converting %s"%path)
+
+    try:
+        bmp = pybmp.open(path)
+    except:
+        print("Unable to open %s"%path)
+        sys.exit(1)
+
     size = bmp.size
+
+    if size != (16,16):
+        print("The file size must be 16x16")
+        sys.exit(1)
 
     raw = bytearray()
 
     for j in range(size[1]):
         for i in range(size[0]):
-            print(bmp.get_pixel(i, j))            
             raw.append(convert_rgb(*bmp.get_pixel(i, j)))
 
     b = bytes(raw)
-
-    with open("output.spr", "wb") as f:
+    output = "output.spr"
+    with open(output, "wb") as f:
         f.write(b)
+
+    print("Wiritten in %s"%output)
