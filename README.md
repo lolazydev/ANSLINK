@@ -4,7 +4,7 @@ Alpha Numworks Sprite LINK, a CLI tool to convert your pictures to `.spr`, the d
 
 ## How to use:
 ```sh
-python3 anslink.py [input-path] [output-path]
+python3 anslink.py --input [input-path] --output [output-path] --verbose
 ```
 
 ## Stack:
